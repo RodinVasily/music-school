@@ -1,0 +1,99 @@
+<div class="container mx-auto px-4 py-8">
+  <div class="max-w-2xl mx-auto">
+    <h1 class="text-3xl font-bold mb-6">Edit Teacher</h1>
+
+    <form [formGroup]="teacherForm" (ngSubmit)="onSubmit()" class="bg-white shadow-md rounded-lg p-6">
+      <div class="mb-4">
+        <label for="firstName" class="block text-sm font-medium text-gray-700 mb-2">
+          First Name
+        </label>
+        <input
+          type="text"
+          id="firstName"
+          formControlName="firstName"
+          class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+        @if (teacherForm.get('firstName')?.invalid && teacherForm.get('firstName')?.touched) {
+          <p class="text-red-600 text-sm mt-1">First name is required</p>
+        }
+      </div>
+
+      <div class="mb-4">
+        <label for="lastName" class="block text-sm font-medium text-gray-700 mb-2">
+          Last Name
+        </label>
+        <input
+          type="text"
+          id="lastName"
+          formControlName="lastName"
+          class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+        @if (teacherForm.get('lastName')?.invalid && teacherForm.get('lastName')?.touched) {
+          <p class="text-red-600 text-sm mt-1">Last name is required</p>
+        }
+      </div>
+
+      <div class="mb-4">
+        <label for="instrument" class="block text-sm font-medium text-gray-700 mb-2">
+          Instrument
+        </label>
+        <input
+          type="text"
+          id="instrument"
+          formControlName="instrument"
+          class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+        @if (teacherForm.get('instrument')?.invalid && teacherForm.get('instrument')?.touched) {
+          <p class="text-red-600 text-sm mt-1">Instrument is required</p>
+        }
+      </div>
+
+      <div class="mb-4">
+        <label for="yearsOfExperience" class="block text-sm font-medium text-gray-700 mb-2">
+          Years of Experience
+        </label>
+        <input
+          type="text"
+          id="yearsOfExperience"
+          formControlName="yearsOfExperience"
+          class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+        @if (teacherForm.get('yearsOfExperience')?.invalid && teacherForm.get('yearsOfExperience')?.touched) {
+          <p class="text-red-600 text-sm mt-1">Years of experience is required</p>
+        }
+      </div>
+
+      <div class="mb-6">
+        <label for="intro" class="block text-sm font-medium text-gray-700 mb-2">
+          Introduction
+        </label>
+        <textarea
+          id="intro"
+          formControlName="intro"
+          rows="4"
+          class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+        ></textarea>
+        @if (teacherForm.get('intro')?.invalid && teacherForm.get('intro')?.touched) {
+          <p class="text-red-600 text-sm mt-1">Introduction is required</p>
+        }
+      </div>
+
+      <div class="flex space-x-4">
+        <button
+          type="submit"
+          [disabled]="teacherForm.invalid"
+          class="px-6 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors"
+        >
+          Save
+        </button>
+        <button
+          type="button"
+          (click)="onCancel()"
+          class="px-6 py-2 bg-gray-300 text-gray-700 rounded-md hover:bg-gray-400 transition-colors"
+        >
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
